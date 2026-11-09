@@ -15,6 +15,12 @@
 # pasted into SQL by the shell, so a password containing a quote breaks
 # nothing and injects nothing. scripts/ensure-roles.ts does the same and
 # says why.
+#
+# psql does not interpolate :'var' inside a dollar-quoted DO body, so the
+# passwords cross into the block through session settings: set_config()
+# outside the block (where psql quotes them as literals), current_setting()
+# inside it. \gset swallows the SELECT's output so no password reaches the
+# container log.
 set -euo pipefail
 
 : "${AJOUR_APP_PASSWORD:?set AJOUR_APP_PASSWORD}"
@@ -23,10 +29,13 @@ set -euo pipefail
 psql -v ON_ERROR_STOP=1 \
   --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" \
   -v app_pw="$AJOUR_APP_PASSWORD" -v auth_pw="$AJOUR_AUTH_PASSWORD" <<'EOSQL'
+  SELECT set_config('ajour.app_pw', :'app_pw', false) AS app_pw_set,
+         set_config('ajour.auth_pw', :'auth_pw', false) AS auth_pw_set \gset init_
+
   DO $$
   DECLARE
-    v_app_pw text := :'app_pw';
-    v_auth_pw text := :'auth_pw';
+    v_app_pw text := current_setting('ajour.app_pw');
+    v_auth_pw text := current_setting('ajour.auth_pw');
   BEGIN
     IF EXISTS (SELECT FROM pg_roles WHERE rolname = 'ajour_app') THEN
       EXECUTE format('ALTER ROLE ajour_app LOGIN PASSWORD %L', v_app_pw);
