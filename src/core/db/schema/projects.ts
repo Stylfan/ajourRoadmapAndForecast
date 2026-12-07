@@ -70,6 +70,10 @@ export type ObstacleStatus = (typeof OBSTACLE_STATUSES)[number];
 
 export type Subtask = { title: string; done: boolean };
 
+/** A small project (tasks with dates) or a program (roadmap in periods, docs/adr/0015). */
+export const PROJECT_KINDS = ["project", "program"] as const;
+export type ProjectKind = (typeof PROJECT_KINDS)[number];
+
 /** Who gets the approved status by mail; kept on the project so next week is prefilled. */
 export type StatusRecipient = { name: string; email: string };
 
@@ -79,6 +83,7 @@ export const projects = pgTable(
     id: domainId("id"),
     orgId: tenant(),
     name: text("name").notNull(),
+    kind: text("kind").$type<ProjectKind>().notNull().default("project"),
     description: text("description").notNull().default(""),
     goal: text("goal").notNull().default(""),
     ownerPersonId: text("owner_person_id").references(() => people.id, { onDelete: "set null" }),

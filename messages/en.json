@@ -1243,5 +1243,88 @@
     "nothingSince": "No changes to the plan since last time",
     "ofAmount": "of {amount}",
     "progressOnly": "Progress"
+  },
+  "programs": {
+    "new": "New programme",
+    "badge": "Programme",
+    "milestoneCount": "{count, plural, =0 {No milestones yet} one {# milestone} other {# milestones}}",
+    "create": {
+      "title": "New programme",
+      "subtitle": "A programme is planned in quarters and half-years, and the forecast is worked out from what has actually been delivered.",
+      "name": "Programme name",
+      "namePlaceholder": "E.g. New core system",
+      "goal": "Purpose",
+      "goalPlaceholder": "What has to be true when the programme is over?",
+      "submit": "Create programme",
+      "creating": "Creating …"
+    },
+    "settings": {
+      "title": "Settings",
+      "body": "What the programme's periods look like, and what a quarter costs.",
+      "periodModel": "Period model",
+      "calendar": "Follow the year: Q1–Q4 from 1 January",
+      "seasons": "Follow the seasons: autumn from 1 September",
+      "custom": "Own start date: quarters from the chosen day",
+      "startDate": "Programme start",
+      "startHint": "The first quarter is the one the date falls in.",
+      "startHintCustom": "The first quarter starts on the date, and the next follow every three months.",
+      "quarterHorizon": "Quarters before half-years",
+      "quarterHorizonHint": "This many quarters from the current one are shown as quarters. Further out the roadmap switches to half-years.",
+      "costPerQuarter": "Cost per quarter (DKK)",
+      "costHint": "Used to price a forecast. May be left empty.",
+      "deviationPct": "Warn at deviation (%)",
+      "deviationHint": "A business goal is flagged when the sum of its features differs at least this much from the goal's estimate.",
+      "save": "Save settings",
+      "saving": "Saving …",
+      "saved": "Settings saved"
+    },
+    "columns": {
+      "title": "What the roadmap looks like",
+      "body": "The columns from today onwards with the current settings.",
+      "range": "{start} – {end}"
+    },
+    "periods": {
+      "quarterCalendar": "Q{quarter} {year}",
+      "spring": "Spring {year}",
+      "summer": "Summer {year}",
+      "autumn": "Autumn {year}",
+      "winter": "Winter {year}",
+      "quarterCustom": "Quarter {n}",
+      "halfCalendar": "H{half} {year}",
+      "halfSpringSummer": "H1 {year} (spring/summer)",
+      "halfAutumnWinter": "H2 {year} (autumn/winter)",
+      "halfCustom": "Half-year {n}"
+    },
+    "sizes": {
+      "title": "Sizes and points",
+      "body": "How many points a size is worth in this programme. A card can still have its own points.",
+      "feature": "Feature",
+      "goal": "Business goal",
+      "pointsLabel": "Points for {level} {size}",
+      "saved": "{size} is now {points} points"
+    },
+    "milestones": {
+      "title": "Milestones",
+      "body": "Milestones are reached in order and build on each other: M2 is everything in M1 plus what is planned for M2.",
+      "empty": "No milestones yet. Add the first one below.",
+      "code": "M{seq}",
+      "titleLabel": "Milestone name",
+      "description": "Description",
+      "scope": "Own scope (points)",
+      "scopePlaceholder": "Computed",
+      "scopeHint": "Empty means the scope is computed from the business goals. Type a number to override it.",
+      "cumulative": "Total up to {code}: {points} points",
+      "add": "Add milestone",
+      "addLabel": "New milestone",
+      "addPlaceholder": "E.g. We can represent a membership",
+      "up": "Move {code} up",
+      "down": "Move {code} down",
+      "done": "Reached",
+      "save": "Save",
+      "saved": "{code} saved",
+      "remove": "Remove",
+      "removeQuestion": "Remove milestone {code}?",
+      "removeDetail": "The milestone is removed, and the later ones move up one number."
+    }
   }
 }

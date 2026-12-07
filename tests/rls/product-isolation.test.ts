@@ -81,6 +81,18 @@ const TABLES: Array<{
     table: "workspace_llm_settings",
     row: (o, s) => ({ provider: "ollama", model: `model-${s}` }),
   },
+  {
+    table: "program_settings",
+    row: (o, s) => ({ project_id: `proj_${s}`, start_date: "2025-09-01" }),
+  },
+  {
+    table: "program_sizes",
+    row: (o, s) => ({ project_id: `proj_${s}`, level: "feature", size: "S", points: 20 }),
+  },
+  {
+    table: "program_milestones",
+    row: (o, s) => ({ project_id: `proj_${s}`, seq: 1, title: `M1 ${s}` }),
+  },
 ];
 
 let admin: Pool;

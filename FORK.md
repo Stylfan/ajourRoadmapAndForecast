@@ -13,6 +13,46 @@ every change can be offered back or dropped on its own. Newest first.
 
 ## Changes
 
+### Programs, slice 1: the program type, its periods, sizes and milestones
+
+**Files:** `docs/adr/0015-programs-roadmap-and-forecast.md`,
+`src/core/db/schema/programs.ts`, `drizzle/0015_programs.sql`,
+`drizzle/0016_programs_rls_audit.sql`, `src/modules/programs/`,
+`src/components/program/`, `src/app/[locale]/(app)/programs/`, plus small
+touches to the projects list, the project page, the export list, the
+messages and the RLS isolation test.
+
+**Why.** The fork takes Ajour toward large programmes: a roadmap in
+quarters near at hand and half-years further out, cards with a size
+rather than dates, and a forecast per milestone from what has been
+delivered. ADR 0015 records the decision and the product principles it
+bends on purpose.
+
+**Change.** A project now has a kind, `project` (unchanged) or `program`.
+A program has:
+
+- **Settings**: one of three period models (calendar Q1–Q4, the seasons
+  with autumn from 1 September, or quarters from a start date of its own),
+  how many quarters are shown before half-years, a cost per quarter and
+  the deviation (default 10 %) at which a goal's breakdown is flagged.
+- **Sizes**: points per size for features (XS–XL, default 20/40/60/100/150)
+  and business goals (XS–XXL, default 100/150/250/400/600/1000).
+- **Milestones** M1, M2, … in order and cumulative: each one's scope is
+  its own plus every earlier one's, computed later from the goals and
+  overridable by hand today.
+- A page at `/programs/[id]` with a preview of the roadmap's columns, and
+  "Nyt program" next to "Nyt projekt" on the front page.
+
+The three new tables carry `org_id`, forced RLS, an audit trigger and rows
+in the isolation test, and they are part of the workspace export.
+
+**Not yet.** Business goals and features on the board (slice 2) and the
+quarter ledger with the forecast (slice 3).
+
+**Verified** with tests of the period arithmetic (including the Djøf
+columns from November 2026), sizes, cumulative scope and the service
+against the database, and by hand in the browser in a demo workspace.
+
 ### Text files are stored and checked out with LF
 
 **Files:** `.gitattributes` (new)

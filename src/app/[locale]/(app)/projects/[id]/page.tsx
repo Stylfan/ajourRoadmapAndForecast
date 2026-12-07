@@ -27,6 +27,7 @@ export default async function ProjectPage({ params }: Params) {
   const { id } = await params;
   const full = await getProjectFull(context, id);
   if (!full) notFound();
+  if (full.project.kind === "program") redirect(`/programs/${id}`);
   const chat = await listChat(context, id);
 
   return (

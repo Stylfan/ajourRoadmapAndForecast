@@ -8,6 +8,7 @@
  */
 export * from "./foundation";
 export * from "./projects";
+export * from "./programs";
 export * from "./ai";
 export * from "./sharing";
 export * from "./demo";

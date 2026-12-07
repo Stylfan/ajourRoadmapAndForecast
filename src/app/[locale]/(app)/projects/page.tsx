@@ -45,6 +45,7 @@ export default async function ProjectsPage() {
     (a, b) => HEALTH_ORDER[a.health.level] - HEALTH_ORDER[b.health.level],
   );
   const health = await getTranslations("app.projects.health");
+  const programs = await getTranslations("programs");
 
   return (
     <div className="flex flex-col gap-[26px]">
@@ -52,9 +53,17 @@ export default async function ProjectsPage() {
         title={t("title")}
         subtitle={t("subtitle", { workspace: workspace?.name ?? "" })}
         actions={
-          <Link href="/projects/new" className={buttonVariants({ size: "sm" })}>
-            {t("new")}
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/programs/new"
+              className={buttonVariants({ size: "sm", variant: "outline" })}
+            >
+              {programs("new")}
+            </Link>
+            <Link href="/projects/new" className={buttonVariants({ size: "sm" })}>
+              {t("new")}
+            </Link>
+          </div>
         }
       />
       <PasskeyPrompt />
@@ -64,6 +73,29 @@ export default async function ProjectsPage() {
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => {
+            if (project.kind === "program") {
+              return (
+                <li key={project.id}>
+                  <Link
+                    href={`/programs/${project.id}`}
+                    className="border-border bg-card hover:border-primary/40 focus-visible:ring-ring block h-full rounded-xl border p-4 shadow-[var(--surface-shadow)] transition focus-visible:ring-2 focus-visible:outline-none"
+                  >
+                    <p className="text-chart-2 text-[0.78rem] leading-none font-medium">
+                      {programs("badge")}
+                    </p>
+                    <h2 className="font-heading mt-1.5 truncate text-base font-semibold">
+                      {project.name}
+                    </h2>
+                    {project.goal && (
+                      <p className="text-meta mt-1 line-clamp-2 text-sm">{project.goal}</p>
+                    )}
+                    <p className="text-meta mt-3 text-xs">
+                      {programs("milestoneCount", { count: project.programMilestoneCount })}
+                    </p>
+                  </Link>
+                </li>
+              );
+            }
             const share = project.taskCount
               ? Math.round((project.doneCount / project.taskCount) * 100)
               : 0;

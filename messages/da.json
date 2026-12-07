@@ -1243,5 +1243,88 @@
     "nothingSince": "Ingen ændringer i planen siden sidst",
     "ofAmount": "af {amount}",
     "progressOnly": "Fremdrift"
+  },
+  "programs": {
+    "new": "Nyt program",
+    "badge": "Program",
+    "milestoneCount": "{count, plural, =0 {Ingen milepæle endnu} one {# milepæl} other {# milepæle}}",
+    "create": {
+      "title": "Nyt program",
+      "subtitle": "Et program planlægges i kvartaler og halvår, og forecastet regnes ud fra det, der faktisk er leveret.",
+      "name": "Programmets navn",
+      "namePlaceholder": "Fx Nyt kernesystem",
+      "goal": "Formål",
+      "goalPlaceholder": "Hvad skal være sandt, når programmet er slut?",
+      "submit": "Opret program",
+      "creating": "Opretter …"
+    },
+    "settings": {
+      "title": "Indstillinger",
+      "body": "Hvordan programmets perioder ser ud, og hvad et kvartal koster.",
+      "periodModel": "Periodemodel",
+      "calendar": "Følg året: Q1–Q4 fra 1. januar",
+      "seasons": "Følg årstiderne: efterår fra 1. september",
+      "custom": "Egen startdato: kvartaler fra den valgte dag",
+      "startDate": "Programmets start",
+      "startHint": "Det første kvartal er det, datoen ligger i.",
+      "startHintCustom": "Det første kvartal starter på datoen, og de næste følger hver tredje måned.",
+      "quarterHorizon": "Kvartaler før halvår",
+      "quarterHorizonHint": "Så mange kvartaler fra det nuværende vises som kvartaler. Længere ude skifter roadmappet til halvår.",
+      "costPerQuarter": "Pris pr. kvartal (kr.)",
+      "costHint": "Bruges til at regne prisen på et forecast. Kan stå tomt.",
+      "deviationPct": "Advarsel ved afvigelse (%)",
+      "deviationHint": "Et forretningsmål får en advarsel, når summen af dets features afviger mindst så meget fra målets estimat.",
+      "save": "Gem indstillinger",
+      "saving": "Gemmer …",
+      "saved": "Indstillingerne er gemt"
+    },
+    "columns": {
+      "title": "Sådan ser roadmappet ud",
+      "body": "Kolonnerne fra i dag og frem med de nuværende indstillinger.",
+      "range": "{start} – {end}"
+    },
+    "periods": {
+      "quarterCalendar": "Q{quarter} {year}",
+      "spring": "Forår {year}",
+      "summer": "Sommer {year}",
+      "autumn": "Efterår {year}",
+      "winter": "Vinter {year}",
+      "quarterCustom": "Kvartal {n}",
+      "halfCalendar": "{half}. halvår {year}",
+      "halfSpringSummer": "1. halvår {year} (forår/sommer)",
+      "halfAutumnWinter": "2. halvår {year} (efterår/vinter)",
+      "halfCustom": "Halvår {n}"
+    },
+    "sizes": {
+      "title": "Størrelser og point",
+      "body": "Hvor mange point en størrelse er værd i dette program. Et kort kan stadig få sine egne point.",
+      "feature": "Feature",
+      "goal": "Forretningsmål",
+      "pointsLabel": "Point for {level} {size}",
+      "saved": "{size} er nu {points} point"
+    },
+    "milestones": {
+      "title": "Milepæle",
+      "body": "Milepælene nås i rækkefølge og bygger ovenpå hinanden: M2 er alt i M1 plus det, der er planlagt til M2.",
+      "empty": "Ingen milepæle endnu. Tilføj den første herunder.",
+      "code": "M{seq}",
+      "titleLabel": "Milepælens navn",
+      "description": "Beskrivelse",
+      "scope": "Eget scope (point)",
+      "scopePlaceholder": "Beregnes",
+      "scopeHint": "Tomt betyder, at scope beregnes ud fra forretningsmålene. Skriv et tal for at overskrive det.",
+      "cumulative": "I alt til og med {code}: {points} point",
+      "add": "Tilføj milepæl",
+      "addLabel": "Ny milepæl",
+      "addPlaceholder": "Fx Vi kan repræsentere et medlemskab",
+      "up": "Flyt {code} op",
+      "down": "Flyt {code} ned",
+      "done": "Nået",
+      "save": "Gem",
+      "saved": "{code} er gemt",
+      "remove": "Fjern",
+      "removeQuestion": "Fjern milepæl {code}?",
+      "removeDetail": "Milepælen fjernes, og de efterfølgende rykker et nummer op."
+    }
   }
 }

@@ -7,6 +7,7 @@ import {
   obstacles,
   participantReplies,
   people,
+  programMilestones,
   projects,
   shareLinks,
   snapshots,
@@ -213,6 +214,10 @@ export async function listProjects(
       .select({ projectId: obstacles.projectId, status: obstacles.status })
       .from(obstacles)
       .where(inArray(obstacles.projectId, ids));
+    const programMilestoneRows = await tx
+      .select({ projectId: programMilestones.projectId })
+      .from(programMilestones)
+      .where(inArray(programMilestones.projectId, ids));
     const expenseRows = await tx
       .select({ projectId: expenses.projectId, amount: expenses.amount })
       .from(expenses)
@@ -251,6 +256,8 @@ export async function listProjects(
       return {
         id: p.id,
         name: p.name,
+        kind: p.kind,
+        programMilestoneCount: programMilestoneRows.filter((m) => m.projectId === p.id).length,
         goal: p.goal,
         description: p.description,
         createdAt: p.createdAt,

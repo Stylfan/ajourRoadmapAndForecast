@@ -6,6 +6,7 @@ import type {
   Obstacle,
   Person,
   Project,
+  ProjectKind,
   ProjectEvent,
   ShareLink,
   Snapshot,
@@ -60,6 +61,10 @@ export type ReplyView = {
 export type ProjectSummary = {
   id: string;
   name: string;
+  /** A small project or a program (docs/adr/0015). */
+  kind: ProjectKind;
+  /** Program milestones; zero for a small project. */
+  programMilestoneCount: number;
   goal: string;
   description: string;
   createdAt: Date;
